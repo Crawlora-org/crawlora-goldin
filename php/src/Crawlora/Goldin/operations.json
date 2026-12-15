@@ -1,0 +1,330 @@
+{
+  "platform": "goldin",
+  "operationCount": 5,
+  "operationIds": [
+    "goldin-auctions",
+    "goldin-categories",
+    "goldin-listing",
+    "goldin-search",
+    "goldin-suggest"
+  ],
+  "methods": {
+    "auctions": "goldin-auctions",
+    "categories": "goldin-categories",
+    "listing": "goldin-listing",
+    "search": "goldin-search",
+    "suggest": "goldin-suggest"
+  },
+  "operations": {
+    "goldin-auctions": {
+      "id": "goldin-auctions",
+      "method": "GET",
+      "path": "/goldin/auctions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "asc (oldest first) or desc (newest first, default)",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goldin-categories": {
+      "id": "goldin-categories",
+      "method": "GET",
+      "path": "/goldin/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "auction_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Auction",
+            "Fixed_Price"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Auction (default) or Fixed_Price -- selects which lot pool to discover enums for",
+          "enum": [
+            "Auction",
+            "Fixed_Price"
+          ],
+          "in": "query",
+          "name": "auction_type",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goldin-listing": {
+      "id": "goldin-listing",
+      "method": "GET",
+      "path": "/goldin/listing",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The lot's meta_slug, from a goldin-search result",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "2002-03-upper-deck-mj-tribute-michael-jordan-milestones-m2-michael-jor1lwys"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goldin-search": {
+      "id": "goldin-search",
+      "method": "GET",
+      "path": "/goldin/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "auction_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Auction",
+            "Fixed_Price"
+          ]
+        },
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sub_category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "certification",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "item_type",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "auction_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Featured",
+            "Ending_Soonest",
+            "Highest_Bids",
+            "Lowest_Bids",
+            "Most_Bids",
+            "Least_Bids",
+            "Most_Recent_Bids",
+            "Highest_Lot_Number",
+            "Recently_Started",
+            "Recently_Created"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Auction (default) or Fixed_Price -- selects which lot pool to search",
+          "enum": [
+            "Auction",
+            "Fixed_Price"
+          ],
+          "in": "query",
+          "name": "auction_type",
+          "type": "string"
+        },
+        {
+          "description": "Free-text search across lot titles/descriptions",
+          "in": "query",
+          "name": "keyword",
+          "type": "string"
+        },
+        {
+          "description": "One value from goldin-categories' category field",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "Sport"
+        },
+        {
+          "description": "One value from goldin-categories' sub_category field",
+          "in": "query",
+          "name": "sub_category",
+          "type": "string",
+          "x-example": "Baseball"
+        },
+        {
+          "description": "One value from goldin-categories' certification field",
+          "in": "query",
+          "name": "certification",
+          "type": "string",
+          "x-example": "PSA"
+        },
+        {
+          "description": "One value from goldin-categories' item_type field",
+          "in": "query",
+          "name": "item_type",
+          "type": "string",
+          "x-example": "Single Cards"
+        },
+        {
+          "description": "One auction id from goldin-categories' auctions field -- only meaningful for auction_type Auction",
+          "in": "query",
+          "name": "auction_id",
+          "type": "string"
+        },
+        {
+          "description": "One value from goldin-categories' own sort field for the same auction_type. Auction pool: Featured (default), Ending_Soonest, Highest_Bids, Lowest_Bids, Most_Bids, Least_Bids, Most_Recent_Bids, Highest_Lot_Number, Recently_Started. Fixed Price pool: Recently_Created (default), Highest_Bids, Lowest_Bids",
+          "enum": [
+            "Featured",
+            "Ending_Soonest",
+            "Highest_Bids",
+            "Lowest_Bids",
+            "Most_Bids",
+            "Least_Bids",
+            "Most_Recent_Bids",
+            "Highest_Lot_Number",
+            "Recently_Started",
+            "Recently_Created"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "1-based page number, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Page size, defaults to 24, capped at 96",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goldin-suggest": {
+      "id": "goldin-suggest",
+      "method": "GET",
+      "path": "/goldin/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial search query, e.g. \\",
+          "in": "query",
+          "name": "keyword",
+          "type": "string"
+        },
+        {
+          "description": "Max suggestions to return, defaults to 8, capped at 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

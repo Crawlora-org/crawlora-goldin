@@ -1,0 +1,849 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "goldin.Auction": {
+      "properties": {
+        "id": {
+          "description": "ID is Goldin's own auction id -- pass as auction_id to Search.",
+          "type": "string"
+        },
+        "lot_count": {
+          "description": "LotCount is how many lots currently carry this auction id, read\nlive from the same facets response.",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Name is Goldin's own auction title, e.g. \"2026 Weekly Auction Sep\n8 - Sep 17\".",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.AuctionListing": {
+      "properties": {
+        "buyer_premium": {
+          "type": "number"
+        },
+        "end_time": {
+          "type": "string"
+        },
+        "extended_bidding_status": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this auction the summary does not model.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.AuctionsResponse": {
+      "properties": {
+        "auctions": {
+          "items": {
+            "$ref": "#/definitions/goldin.AuctionListing"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys other than the auction rows.",
+          "type": "object"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.CategoriesResponse": {
+      "properties": {
+        "auction_type": {
+          "type": "string"
+        },
+        "auctions": {
+          "items": {
+            "$ref": "#/definitions/goldin.Auction"
+          },
+          "type": "array"
+        },
+        "category": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "certification": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model,\nincluding every facet (Manufacturer, Season, Team, Tags, Allow Offers,\nAuctions, ...) with its buckets and counts.",
+          "type": "object"
+        },
+        "item_type": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sub_category": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.ListingLotRef": {
+      "properties": {
+        "lot_number": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.ListingResult": {
+      "properties": {
+        "allow_offers": {
+          "description": "AllowOffers, SoldAt, and FinalPrice are only present for\nAuctionType \"Fixed_Price\" lots (Goldin's Buy Now marketplace).",
+          "type": "boolean"
+        },
+        "auction_id": {
+          "type": "string"
+        },
+        "auction_name": {
+          "type": "string"
+        },
+        "auction_type": {
+          "type": "string"
+        },
+        "buyer_premium": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string"
+        },
+        "current_price": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "end_time": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key this response does not model: the lot\nattributes (player_subject, sport, season, team, set, manufacturer,\ngrades, cert_number, year, media, commission, seller and winner ids, ...).",
+          "type": "object"
+        },
+        "final_price": {
+          "type": "integer"
+        },
+        "grading_company": {
+          "description": "GradingCompany is the third-party grader, e.g. \"PSA\" -- present only\nfor graded items. Not the same enum as Search's certification\nfilter, which also includes \"Ungraded\".",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "item_type": {
+          "type": "string"
+        },
+        "lot_id": {
+          "type": "string"
+        },
+        "lot_number": {
+          "type": "integer"
+        },
+        "min_bid_price": {
+          "type": "integer"
+        },
+        "next_lot": {
+          "$ref": "#/definitions/goldin.ListingLotRef"
+        },
+        "number_of_bids": {
+          "type": "integer"
+        },
+        "number_of_views": {
+          "type": "integer"
+        },
+        "previous_lot": {
+          "$ref": "#/definitions/goldin.ListingLotRef"
+        },
+        "reserve_amount": {
+          "type": "number"
+        },
+        "serial_number": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sold_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "sub_category": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.SearchLot": {
+      "properties": {
+        "allow_offers": {
+          "description": "AllowOffers, SoldAt, and FinalPrice are only present for\nAuctionTypeFixedPrice lots.",
+          "type": "boolean"
+        },
+        "auction_id": {
+          "type": "string"
+        },
+        "auction_type": {
+          "type": "string"
+        },
+        "buyer_premium": {
+          "type": "number"
+        },
+        "current_price": {
+          "description": "CurrentPrice is the current bid (AuctionTypeAuction) or the Buy Now\nprice (AuctionTypeFixedPrice) -- always present regardless of pool.",
+          "type": "integer"
+        },
+        "end_time": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key of this lot the summary does not model\n(company_id, external_images, ...).",
+          "type": "object"
+        },
+        "final_price": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "lot_id": {
+          "type": "string"
+        },
+        "lot_number": {
+          "description": "LotNumber, MinBidPrice, NumberOfBids, ReserveAmount, StartTime, and\nEndTime are only present for AuctionTypeAuction lots -- omitted\n(not just zero) for AuctionTypeFixedPrice, which has no lot\nnumbering, bidding, or auction window.",
+          "type": "integer"
+        },
+        "min_bid_price": {
+          "type": "integer"
+        },
+        "number_of_bids": {
+          "type": "integer"
+        },
+        "reserve_amount": {
+          "type": "number"
+        },
+        "slug": {
+          "description": "Slug is the lot's meta_slug -- pass as slug to goldin-listing for\nfull lot detail.",
+          "type": "string"
+        },
+        "sold_at": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.SearchResponse": {
+      "properties": {
+        "auction_type": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model\n(queryId, indexName, and every facet with its buckets and counts).",
+          "type": "object"
+        },
+        "lots": {
+          "items": {
+            "$ref": "#/definitions/goldin.SearchLot"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.SuggestResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries the upstream payload keys this response does not model.",
+          "type": "object"
+        },
+        "keyword": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "description": "Total is Goldin's own count of lots the raw keyword itself would\nmatch, not the number of suggestions returned.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.auctionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goldin.AuctionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goldin.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.listingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goldin.ListingResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goldin.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goldin.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goldin.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/goldin/auctions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Goldin's complete auction event history, back to 2012 -- title, type, status, start/end window, and buyer's premium for every auction Goldin has run. Pass an auction's own id as auction_id to goldin-search to browse its lots.",
+        "operationId": "goldin-auctions",
+        "parameters": [
+          {
+            "description": "asc (oldest first) or desc (newest first, default)",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goldin.auctionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Goldin's full auction history",
+        "tags": [
+          "goldin"
+        ]
+      }
+    },
+    "/goldin/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Goldin's full filter-enum surface for goldin-search, scoped to one lot pool -- category, sub_category, certification, item_type, and the live auction list (each with its own id, name, and current lot count), plus the sort enum valid for that pool. category/sub_category/certification/item_type are read live from Goldin's own current inventory, not a fixed taxonomy, so results can shift over time. The Auction pool (default) and the Fixed Price \"Private Sales\" marketplace are disjoint item pools with different certification/item_type values and different sort enums -- pass the same auction_type here and to goldin-search.",
+        "operationId": "goldin-categories",
+        "parameters": [
+          {
+            "description": "Auction (default) or Fixed_Price -- selects which lot pool to discover enums for",
+            "enum": [
+              "Auction",
+              "Fixed_Price"
+            ],
+            "in": "query",
+            "name": "auction_type",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goldin.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Goldin's search filter enums",
+        "tags": [
+          "goldin"
+        ]
+      }
+    },
+    "/goldin/listing": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "One lot's full public detail: title, description, current bid/starting price, auction window and status, grading info, images, and prev/next lot pointers within the same auction. slug is the meta_slug from a goldin-search result (or the trailing path segment of the lot's own goldin.co/item/{slug} page URL).",
+        "operationId": "goldin-listing",
+        "parameters": [
+          {
+            "description": "The lot's meta_slug, from a goldin-search result",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "2002-03-upper-deck-mj-tribute-michael-jordan-milestones-m2-michael-jor1lwys"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goldin.listingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Goldin lot's full public detail",
+        "tags": [
+          "goldin"
+        ]
+      }
+    },
+    "/goldin/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Browse or search Goldin's current lot inventory by free-text keyword, category, sub_category, certification, item_type, and auction_id, in a caller-selected sort order. Every filter is optional and combines with AND semantics. All enum values come from goldin-categories -- pass the matching auction_type to both. The Auction pool (default) and the Fixed Price \"Private Sales\" marketplace are disjoint item pools with different certification/item_type values and different sort enums.",
+        "operationId": "goldin-search",
+        "parameters": [
+          {
+            "description": "Auction (default) or Fixed_Price -- selects which lot pool to search",
+            "enum": [
+              "Auction",
+              "Fixed_Price"
+            ],
+            "in": "query",
+            "name": "auction_type",
+            "type": "string"
+          },
+          {
+            "description": "Free-text search across lot titles/descriptions",
+            "in": "query",
+            "name": "keyword",
+            "type": "string"
+          },
+          {
+            "description": "One value from goldin-categories' category field",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "Sport"
+          },
+          {
+            "description": "One value from goldin-categories' sub_category field",
+            "in": "query",
+            "name": "sub_category",
+            "type": "string",
+            "x-example": "Baseball"
+          },
+          {
+            "description": "One value from goldin-categories' certification field",
+            "in": "query",
+            "name": "certification",
+            "type": "string",
+            "x-example": "PSA"
+          },
+          {
+            "description": "One value from goldin-categories' item_type field",
+            "in": "query",
+            "name": "item_type",
+            "type": "string",
+            "x-example": "Single Cards"
+          },
+          {
+            "description": "One auction id from goldin-categories' auctions field -- only meaningful for auction_type Auction",
+            "in": "query",
+            "name": "auction_id",
+            "type": "string"
+          },
+          {
+            "description": "One value from goldin-categories' own sort field for the same auction_type. Auction pool: Featured (default), Ending_Soonest, Highest_Bids, Lowest_Bids, Most_Bids, Least_Bids, Most_Recent_Bids, Highest_Lot_Number, Recently_Started. Fixed Price pool: Recently_Created (default), Highest_Bids, Lowest_Bids",
+            "enum": [
+              "Featured",
+              "Ending_Soonest",
+              "Highest_Bids",
+              "Lowest_Bids",
+              "Most_Bids",
+              "Least_Bids",
+              "Most_Recent_Bids",
+              "Highest_Lot_Number",
+              "Recently_Started",
+              "Recently_Created"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "1-based page number, defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Page size, defaults to 24, capped at 96",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goldin.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Goldin's lot auction inventory",
+        "tags": [
+          "goldin"
+        ]
+      }
+    },
+    "/goldin/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Goldin's own search-suggestions/autocomplete for a partial keyword, matching the site's own search box typeahead. keyword is optional -- when omitted, returns Goldin's current trending/popular searches instead of an error.",
+        "operationId": "goldin-suggest",
+        "parameters": [
+          {
+            "description": "Partial search query, e.g. \\",
+            "in": "query",
+            "name": "keyword",
+            "type": "string"
+          },
+          {
+            "description": "Max suggestions to return, defaults to 8, capped at 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goldin.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Goldin's search suggestions for a keyword",
+        "tags": [
+          "goldin"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "goldin"
+    }
+  ]
+}
