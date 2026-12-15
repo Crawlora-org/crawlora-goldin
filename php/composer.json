@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/goldin",
+  "description": "PHP client for Crawlora's hosted Goldin API. Access collectible auctions, listing details, categories, search, and suggestions.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "goldin",
+    "goldin-api",
+    "goldin-scraper",
+    "goldin-data",
+    "goldin-collectible-auctions",
+    "goldin-listing-details",
+    "goldin-categories",
+    "goldin-search",
+    "goldin-suggestions"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Goldin\\": "src/Crawlora/Goldin/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Goldin\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=goldin-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-goldin",
+    "docs": "https://github.com/Crawlora-org/crawlora-goldin/blob/main/php/README.md"
+  }
+}
